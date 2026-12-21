@@ -1,11 +1,11 @@
-# Deployment : décrit COMBIEN de copies de quelle image
+﻿# Deployment : dÃ©crit COMBIEN de copies de quelle image
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: demo-web
 spec:
   # nombre de copies (pods) voulues
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: demo-web
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: web
-          # image du serveur web : une version précise, jamais « latest »
-          image: nginx:1.25
+          # image du serveur web : une version prÃ©cise, jamais Â« latest Â»
+          image: nginx:1.27
           ports:
             - containerPort: 80
