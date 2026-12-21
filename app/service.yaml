@@ -1,22 +1,12 @@
-# Deployment : décrit COMBIEN de copies de quelle image
-apiVersion: apps/v1
-kind: Deployment
+# Service : donne une adresse stable aux pods
+apiVersion: v1
+kind: Service
 metadata:
   name: demo-web
 spec:
-  # nombre de copies (pods) voulues
-  replicas: 2
+  # envoie le trafic vers les pods qui portent ce label
   selector:
-    matchLabels:
-      app: demo-web
-  template:
-    metadata:
-      labels:
-        app: demo-web
-    spec:
-      containers:
-        - name: web
-          # image du serveur web : une version précise, jamais « latest »
-          image: nginx:1.25
-          ports:
-            - containerPort: 80
+    app: demo-web
+  ports:
+    - port: 80
+      targetPort: 80
